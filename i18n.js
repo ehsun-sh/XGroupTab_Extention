@@ -127,6 +127,69 @@ const STRINGS = {
     groupedMoved: "Grouped {count} {site} tabs ({moved} moved from other windows).",
     error: "Error: {message}",
     langLabel: "Language"
+  },
+  ru: {
+    _name: "Русский",
+    _dir: "ltr",
+    _locale: "ru-RU",
+    title: "Открытые вкладки по сайтам",
+    loading: "Загрузка…",
+    summary: "{tabs} вкладок в {windows} окнах — {sites} сайтов — {groups} групп",
+    filter: "Поиск домена…",
+    merge: "Объединить окна",
+    merging: "Объединение…",
+    mergeHint: "Переместить вкладки из всех окон в текущее окно",
+    merged: "Перемещено {count} вкладок из {windows} окон в это окно.",
+    mergedPrivate: "Перемещено {count} вкладок; {skipped} приватных (инкогнито) окон остались отдельными.",
+    mergeNothing: "Все вкладки уже находятся в одном окне.",
+    btnGroup: "Сгруппировать",
+    btnJoin: "Добавить в группу",
+    btnUnify: "Объединить группы",
+    titleJoin: "Добавить свободные вкладки {site} в группу «{name}»",
+    titleUnify: "Собрать все вкладки {site} в группу «{name}»",
+    joined: "Собрано {count} вкладок {site} в группу «{name}».",
+    moveTab: "Переместить в другую группу",
+    moveHeader: "Переместить в группу:",
+    moveNew: "+ Новая группа",
+    moveNone: "✕ Убрать из группы",
+    tabMoved: "Вкладка перемещена в группу «{name}».",
+    tabUngrouped: "Вкладка убрана из группы.",
+    tabNewGroup: "Для этой вкладки создана новая группа.",
+    mergeGroupTitle: "Объединить эту группу с другой группой",
+    mergeGroupHeader: "Объединить эту группу с:",
+    groupsMerged: "Перемещено {count} вкладок из группы «{from}» в группу «{to}».",
+    viewSite: "По сайтам",
+    viewGroup: "По группам",
+    ungrouped: "Без группы",
+    groupMeta: "{tabs} вкладок · {sites} сайтов",
+    btnUngroup: "Разгруппировать",
+    titleUngroup: "Оставить вкладки, но убрать их из группы «{name}»",
+    titleCloseGroup: "Закрыть все {count} вкладок группы «{name}»",
+    ungroupedDone: "Группа «{name}» разгруппирована; {count} вкладок теперь свободны.",
+    closedGroup: "Закрыто {count} вкладок группы «{name}».",
+    inWindow: "окно {n}",
+    btnGrouped: "Сгруппировано",
+    titleGrouped: "Все вкладки {site} уже в одной группе вкладок",
+    untitledGroup: "Группа без названия",
+    badgeTitle: "Группа вкладок: {name} — {n} вкладок",
+    badgeCount: "{n} из {total}",
+    btnClose: "Закрыть все",
+    titleGroup: "Переместить все вкладки {site} в группу вкладок",
+    titleClose: "Закрыть все {count} вкладок {site}",
+    titleExpand: "Показать вкладки этого сайта",
+    rowMeta: "{tabs} вкладок в {windows} окнах",
+    empty: "Нет сайтов для отображения.",
+    localFiles: "Локальные файлы",
+    other: "Другое",
+    noTitle: "Без названия",
+    goTab: "Перейти к этой вкладке",
+    closeTab: "Закрыть эту вкладку",
+    closed: "Закрыто {count} вкладок с {site}.",
+    closedOne: "Вкладка закрыта.",
+    grouped: "Сгруппировано {count} вкладок {site}.",
+    groupedMoved: "Сгруппировано {count} вкладок {site} ({moved} перемещено из других окон).",
+    error: "Ошибка: {message}",
+    langLabel: "Язык"
   }
 };
 
@@ -159,7 +222,9 @@ async function loadLang() {
     if (lang) return setLang(lang);
   } catch (err) { /* storage در دسترس نیست */ }
   const ui = (chrome.i18n && chrome.i18n.getUILanguage && chrome.i18n.getUILanguage()) || "";
-  return setLang(ui.indexOf("fa") === 0 ? "fa" : "en");
+  if (ui.indexOf("fa") === 0) return setLang("fa");
+  if (ui.indexOf("ru") === 0) return setLang("ru");
+  return setLang("en");
 }
 
 async function saveLang(lang) {

@@ -52,7 +52,7 @@ In a site's tab list, the **⇄** button next to each tab moves it to any existi
 
 ### Details
 - Automatic light and dark theme.
-- English and Persian (RTL) interface, switchable from the popup. The choice is saved in `chrome.storage.sync`; without one, the browser UI language is used. Persian uses the bundled **Vazirmatn** font, since MV3's CSP blocks CDN fonts.
+- English, Persian (RTL) and Russian interface, switchable from the popup. The choice is saved in `chrome.storage.sync`; without one, the browser UI language is used. Persian uses the bundled **Vazirmatn** font, since MV3's CSP blocks CDN fonts.
 - Live refresh: the popup listens to tab and Tab Group events, so the list stays current after every action.
 - Internal browser pages are grouped under their protocol (e.g. `chrome://`). Subdomains are counted separately; only `www.` is stripped.
 
